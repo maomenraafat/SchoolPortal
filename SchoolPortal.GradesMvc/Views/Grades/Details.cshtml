@@ -1,0 +1,61 @@
+@model SchoolPortal.GradesMvc.ViewModels.GradeViewModel
+
+@{
+    ViewData["Title"] = "Grade Details";
+}
+
+<h1>Grade Details</h1>
+<p class="text-muted">Full information for this grade.</p>
+
+@if (!Model.IsStudentNameAvailable)
+{
+    <div class="alert alert-warning">
+        Student name is currently unavailable. Showing fallback Student ID.
+    </div>
+}
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Grade ID</dt>
+            <dd class="col-sm-9">@Model.GradeId</dd>
+
+            <dt class="col-sm-3">Student</dt>
+            <dd class="col-sm-9">@Model.StudentFullName</dd>
+
+            <dt class="col-sm-3">Student ID</dt>
+            <dd class="col-sm-9">@Model.StudentId</dd>
+
+            <dt class="col-sm-3">Course</dt>
+            <dd class="col-sm-9">@Model.CourseName</dd>
+
+            <dt class="col-sm-3">Score</dt>
+            <dd class="col-sm-9">@Model.Score.ToString("0.##")</dd>
+
+            <dt class="col-sm-3">Grade Date</dt>
+            <dd class="col-sm-9">@Model.GradeDate.ToString("yyyy-MM-dd")</dd>
+
+            <dt class="col-sm-3">Notes</dt>
+            <dd class="col-sm-9">
+                @if (string.IsNullOrWhiteSpace(Model.Notes))
+                {
+                    <span class="text-muted">No notes</span>
+                }
+                else
+                {
+                    @Model.Notes
+                }
+            </dd>
+        </dl>
+    </div>
+</div>
+
+<div class="mt-3 d-flex gap-2">
+    <a asp-action="Edit" asp-route-id="@Model.GradeId" class="btn btn-primary">
+        Edit
+    </a>
+
+    <a asp-action="Index" class="btn btn-outline-secondary">
+        Back to List
+    </a>
+</div>

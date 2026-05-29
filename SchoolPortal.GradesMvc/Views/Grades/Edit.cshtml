@@ -1,0 +1,72 @@
+@model SchoolPortal.GradesMvc.ViewModels.GradeFormViewModel
+
+@{
+    ViewData["Title"] = "Edit Grade";
+    var hasStudents = Model.StudentOptions.Any();
+}
+
+<h1>Edit Grade</h1>
+<p class="text-muted">Update an existing grade record.</p>
+
+@if (ViewBag.StudentsWarning is not null)
+{
+    <div class="alert alert-warning">
+        @ViewBag.StudentsWarning
+    </div>
+}
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form asp-action="Edit" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <input type="hidden" asp-for="Id" />
+
+            <div class="mb-3">
+                <label asp-for="StudentId" class="form-label"></label>
+                <select asp-for="StudentId" asp-items="Model.StudentOptions" class="form-select" disabled="@(!hasStudents)">
+                    <option value="">-- Select Student --</option>
+                </select>
+                <span asp-validation-for="StudentId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="CourseName" class="form-label"></label>
+                <input asp-for="CourseName" class="form-control" />
+                <span asp-validation-for="CourseName" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Score" class="form-label"></label>
+                <input asp-for="Score" class="form-control" />
+                <span asp-validation-for="Score" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="GradeDate" class="form-label"></label>
+                <input asp-for="GradeDate" class="form-control" asp-format="{0:yyyy-MM-dd}" />
+                <span asp-validation-for="GradeDate" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Notes" class="form-label"></label>
+                <textarea asp-for="Notes" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Notes" class="text-danger"></span>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary" disabled="@(!hasStudents)">
+                    Save Changes
+                </button>
+
+                <a asp-action="Index" class="btn btn-outline-secondary">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
