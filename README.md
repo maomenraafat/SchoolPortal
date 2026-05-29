@@ -208,8 +208,8 @@ dotnet --list-sdks
 Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY_NAME.git
-cd YOUR_REPOSITORY_NAME
+git clone https://github.com/maomenraafat/SchoolPortal.git
+cd SchoolPortal
 ```
 
 Start the full application:
